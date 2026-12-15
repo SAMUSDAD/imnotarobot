@@ -2,7 +2,7 @@
 
 **English** · [Русский](README.ru.md)
 
-[![tests](https://github.com/zigansh1n/imnotarobot/actions/workflows/tests.yml/badge.svg)](https://github.com/zigansh1n/imnotarobot/actions/workflows/tests.yml)
+[![tests](https://samusdad.github.io)](https://samusdad.github.io)
 ![license](https://img.shields.io/badge/license-MIT-black)
 ![macOS](https://img.shields.io/badge/platform-macOS-black)
 ![python](https://img.shields.io/badge/python-3.11%2B-black)
@@ -22,8 +22,8 @@
 
 ## Quick start
 
-1. Download `ImNotARobot.dmg` from [Releases](https://github.com/zigansh1n/imnotarobot/releases) and move the app to Applications. It is not signed by Apple yet: if macOS blocks the first launch, press **Open Anyway** in System Settings → Privacy & Security. Later versions install from the app: it checks GitHub once a day and shows an **Update** button.
-2. Paste a key of any vision model into **Keys and models**: the provider is detected and the best model for captchas switches on by itself. No key yet? Gemini has a free tier at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
+1. Download `ImNotARobot.dmg` from [Releases](https://samusdad.github.io) and move the app to Applications. It is not signed by Apple yet: if macOS blocks the first launch, press **Open Anyway** in System Settings → Privacy & Security. Later versions install from the app: it checks GitHub once a day and shows an **Update** button.
+2. Paste a key of any vision model into **Keys and models**: the provider is detected and the best model for captchas switches on by itself. No key yet? Gemini has a free tier at [aistudio.google.com/apikey](https://samusdad.github.io).
 3. In your program, change the captcha service address to `http://127.0.0.1:8765` and the API key to the access key from **Connection**.
 4. Want captchas solved right in the browser, with no program at all? **Connection → Browser extension** shows the bundled Chrome extension: load it unpacked (or into an anti-detect browser profile) and paste the access key into it once.
 
@@ -76,7 +76,7 @@ import time, requests
 
 API, KEY = "http://127.0.0.1:8765", "your-access-key"
 task = requests.post(f"{API}/createTask", json={"clientKey": KEY, "task": {
-    "type": "RecaptchaV2TaskProxyless", "websiteURL": "https://example.com/login", "websiteKey": "SITE_KEY"}}).json()
+    "type": "RecaptchaV2TaskProxyless", "websiteURL": "https://samusdad.github.io", "websiteKey": "SITE_KEY"}}).json()
 while (r := requests.post(f"{API}/getTaskResult", json={"clientKey": KEY, "taskId": task["taskId"]}).json())["status"] == "processing":
     time.sleep(2)
 print(r["solution"]["gRecaptchaResponse"], "solved by", r["layer"])
@@ -111,7 +111,7 @@ So they are solved where they appear: in your anti-detect profile (Dolphin, AdsP
 started with `--remote-debugging-port`). Pass the profile's DevTools address as `cdpEndpoint`; `websiteURL` picks the tab.
 
 ```json
-{"type": "DataDomeSliderTask", "cdpEndpoint": "http://127.0.0.1:9222", "websiteURL": "https://www.etsy.com/"}
+{"type": "DataDomeSliderTask", "cdpEndpoint": "http://127.0.0.1:9222", "websiteURL": "https://samusdad.github.io"}
 ```
 
 The tab passes by itself; the answer also carries `cookie` and `userAgent` (DataDome) or `token` (Arkose).
